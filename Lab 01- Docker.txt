@@ -1,0 +1,76 @@
+1. Pensez vous que cela revient à exécuter une machine virtuelle?
+
+non 
+une machine virtuelle crée fait tourner un ordinateur complet (matériel + système d’exploitation) 
+un conteneur utilise l'ordinateur existant et isole seulement l'application 
+
+-------------------------------------------------------------
+
+2.Un conteneur est une abstraction ?
+a. matérielle(faux)
+b. d'application(vrai) 
+
+un conteneur ne crée pas une machine matérielle . il offre seulement un environnement pour que l'application fonctionne avec ses dépendances
+
+-------------------------------------------------------------
+3.Est-il possible d’utiliser à la fois des machines virtuelles et des conteneurs dans un
+même environnement ? Comment ?
+
+oui 
+on utilise une machine virtuelle (wsl) et a l'iterieur on fait tourner des conteneurs doker 
+
+---------------------------------
+
+docker container run alpine echo "hello from alpine"
+Qu'est ce qui s’est passé ?
+
+docker a créer un contenaire temporaire a partir de l'image alpine 
+il a exécuter la commande echo "hello from alpine" à l’intérieur 
+le message "hello from alpine" est afficher dans le terminal 
+le contenaire s'est arreté automatiquement après l'exécution 
+
+-------------------------------------------------------------------
+
+docker container run alpine /bin/sh
+Qu'est ce qui s’est passé ?
+
+docker a créeer le contenaire alpine et a lancer la commande /bin/sh (un shell) 
+et on n'a pas utiliser -it donc le shell est fermé immédiatement
+rien vu dans le terminal et le conteneur s’est arrêté automatiquement après avoir été lancé
+
+----------------------------------------------------------------------
+docker container run -it alpine /bin/sh
+Qu'est ce qui s’est passé ?
+
+docker a créé un conteneur alpine 
+l’option -it permet un terminal interactif
+on peux taper des commandes a l'interieur 
+le conteneurs reste ouvert tan qu'on n'a pas taper exit 
+---------------------------------------
+
+docker container ls -a
+Que représente le résultat de cette commande ?
+
+cette commande liste tous les conteneurs (ID, l'image utilisée, la commande exécutée, son état (en cours ou arrêté), la date de création) y compris ceux qui sont arrêtés
+
+----------------------------------------
+Pourquoi y a-t-il autant de conteneurs répertoriés s'ils proviennent tous de l' image
+alpine?
+
+même si tous les conteneurs viennent de la meme image alpine chaque commande docker container run crée un conteneur distinct c'es la raison que docker container ls -a montre plusieurs conteneurs même si l’image est la même
+
+-----------------------------------------
+
+À l'heure actuelle, la question évidente est « Comment puis-je revenir au conteneur
+contenant mon fichier « hello.txt » ? »
+
+on liste avec docker container ls -a
+en recupaire l'id 
+et on redémarre le mode interactif avec docker container start -ai <id>
+-ai permet de redémarrer un conteneur arrêté et interagir avec lui.
+-------------------
+
+     
+
+
+ 
